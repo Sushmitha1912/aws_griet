@@ -8,87 +8,411 @@
 <title>AWS Student Builder Group | GRIET</title>
 
 <style>
-:root{--bg:#080e1c;--panel:#111d33;--line:#2b3b56;--orange:#ff9900;--text:#f6f8fc;--muted:#bdc9da}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;width:calc(100% - 36px);margin:auto}
-header{position:sticky;top:0;background:#080e1cf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:800;display:flex;gap:12px;align-items:center}
-.aws{font-size:28px;color:#fff}
-.aws span{color:var(--orange)}
-small{display:block;color:var(--muted);font-size:10px;font-weight:500}
-.links{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#dce4ef}
-.links a:hover{color:var(--orange)}
-
-.hero{
-padding:80px 0 95px;
-background:linear-gradient(90deg,#080e1c 5%,#080e1ce8 42%,#080e1c65),url('college-campus.png') center/cover;
+:root {
+  --bg:#080e1c;
+  --panel:#111d33;
+  --line:#2b3b56;
+  --orange:#ff9900;
+  --text:#f6f8fc;
+  --muted:#bdc9da;
 }
-.eyebrow,.kicker{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.03;margin:14px 0}
-.hero h1 span{color:var(--orange)}
-.college{font-size:17px;font-weight:700}
-.tagline{color:#ffb23f;font-weight:800;letter-spacing:1.4px}
-.hero p{max-width:620px;color:#d2dbea}
-.btn{display:inline-block;background:var(--orange);color:#101827;padding:11px 18px;border-radius:28px;font-weight:800;font-size:13px;margin:10px 8px 0 0}
-.btn.ghost{background:transparent;border:1px solid #9aabc2;color:white}
-.feature{margin-top:-35px;position:relative;background:linear-gradient(110deg,#192b49,#111c30);border:1px solid #40516c;border-radius:15px;padding:23px;display:flex;justify-content:space-between;gap:20px;align-items:center}
-.pill{background:var(--orange);color:#111827;border-radius:20px;padding:4px 11px;font-size:10px;font-weight:900}
-.feature h2{margin:10px 0 4px;font-size:22px}
-.muted{color:var(--muted)}
-.quick{display:grid;grid-template-columns:repeat(5,1fr);margin:28px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.quick a{text-align:center;padding:15px 5px;border-right:1px solid var(--line);font-size:12px}
-.quick b{display:block;color:var(--orange);font-size:22px}
-.section{padding:65px 0;border-bottom:1px solid #1d2a40}
-.section h2{font-size:clamp(28px,4vw,40px);margin:7px 0 12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.campus{width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}
-.icon{font-size:26px;color:var(--orange)}
-.card h3{margin:7px 0}
-.card p{font-size:13px;color:var(--muted);margin:0}
-.eventgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.event{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:13px}
-.event h3{margin:0 0 5px}
-.event p{color:var(--muted);font-size:13px;margin:0}
-.project{display:flex;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px}
-.project img{width:180px;height:125px;object-fit:cover;border-radius:9px}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.gallery img{width:100%;height:155px;object-fit:cover;border-radius:10px}
-.note{border:1px dashed #586b88;border-radius:12px;padding:20px;color:var(--muted)}
-.cta{margin:45px 0;background:#172744;border:1px solid #3a4e6d;border-radius:14px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.cta h2{margin:0}
-.form{max-width:620px}
-.form label{display:block;margin:12px 0 5px;font-size:12px}
-.form input,.form select,.form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #40516d;background:#0b1528;color:white;font:inherit}
-.form textarea{min-height:85px}
-.form button{border:0;cursor:pointer}
-.faq details{border-bottom:1px solid var(--line);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:700}
-.faq p{color:var(--muted);font-size:13px}
-footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.disclaimer{font-size:11px;color:#91a0b5;margin-top:18px}
 
-@media(max-width:800px){
-.links{gap:9px}
-.grid2{grid-template-columns:1fr}
-.cards{grid-template-columns:repeat(2,1fr)}
-.gallery{grid-template-columns:repeat(2,1fr)}
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
 }
-@media(max-width:560px){
-.nav{align-items:flex-start;padding:13px 0;flex-direction:column}
-.links{font-size:11px}
-.hero{padding:58px 0 75px}
-.quick{grid-template-columns:repeat(3,1fr)}
-.cards,.eventgrid{grid-template-columns:1fr}
-.feature,.cta,.project{display:block}
-.project img{width:100%;height:180px;margin-bottom:14px}
-.section{padding:50px 0}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.65 system-ui,Arial,sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap {
+  max-width:1120px;
+  width:calc(100% - 36px);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  background:#080e1cf2;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  z-index:5;
+}
+
+.nav {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand {
+  font-weight:800;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.aws {
+  font-size:28px;
+  color:#fff;
+}
+
+.aws span { color:var(--orange); }
+
+small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+}
+
+.links {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#dce4ef;
+}
+
+.links a:hover { color:var(--orange); }
+
+.hero {
+  padding:80px 0 95px;
+  background:
+    linear-gradient(90deg,#080e1c 5%,#080e1ce8 42%,#080e1c65),
+    url('college-campus1.png') center/cover;
+}
+
+.eyebrow,.kicker {
+  color:var(--orange);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.03;
+  margin:14px 0;
+}
+
+.hero h1 span { color:var(--orange); }
+
+.college {
+  font-size:17px;
+  font-weight:700;
+}
+
+.tagline {
+  color:#ffb23f;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+
+.hero p {
+  max-width:620px;
+  color:#d2dbea;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--orange);
+  color:#101827;
+  padding:11px 18px;
+  border-radius:28px;
+  font-weight:800;
+  font-size:13px;
+  margin:10px 8px 0 0;
+}
+
+.btn.ghost {
+  background:transparent;
+  border:1px solid #9aabc2;
+  color:white;
+}
+
+.feature {
+  margin-top:-35px;
+  position:relative;
+  background:linear-gradient(110deg,#192b49,#111c30);
+  border:1px solid #40516c;
+  border-radius:15px;
+  padding:23px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+}
+
+.pill {
+  background:var(--orange);
+  color:#111827;
+  border-radius:20px;
+  padding:4px 11px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.feature h2 {
+  margin:10px 0 4px;
+  font-size:22px;
+}
+
+.muted { color:var(--muted); }
+
+.quick {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  margin:28px 0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.quick a {
+  text-align:center;
+  padding:15px 5px;
+  border-right:1px solid var(--line);
+  font-size:12px;
+}
+
+.quick b {
+  display:block;
+  color:var(--orange);
+  font-size:22px;
+}
+
+.section {
+  padding:65px 0;
+  border-bottom:1px solid #1d2a40;
+}
+
+.section h2 {
+  font-size:clamp(28px,4vw,40px);
+  margin:7px 0 12px;
+}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.campus {
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:21px;
+}
+
+.icon {
+  font-size:26px;
+  color:var(--orange);
+}
+
+.card h3 { margin:7px 0; }
+
+.card p {
+  font-size:13px;
+  color:var(--muted);
+  margin:0;
+}
+
+.eventgrid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.event {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:13px;
+}
+
+.event h3 { margin:0 0 5px; }
+
+.event p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.project {
+  display:flex;
+  gap:20px;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:14px;
+}
+
+.project img {
+  width:180px;
+  height:125px;
+  object-fit:cover;
+  border-radius:9px;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.gallery img {
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.note {
+  border:1px dashed #586b88;
+  border-radius:12px;
+  padding:20px;
+  color:var(--muted);
+}
+
+.cta {
+  margin:45px 0;
+  background:#172744;
+  border:1px solid #3a4e6d;
+  border-radius:14px;
+  padding:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.cta h2 { margin:0; }
+
+.form { max-width:620px; }
+
+.form label {
+  display:block;
+  margin:12px 0 5px;
+  font-size:12px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #40516d;
+  background:#0b1528;
+  color:white;
+  font:inherit;
+}
+
+.form textarea { min-height:85px; }
+
+.form button {
+  border:0;
+  cursor:pointer;
+}
+
+.faq details {
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+
+.faq summary {
+  cursor:pointer;
+  font-weight:700;
+}
+
+.faq p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer {
+  background:#060b15;
+  padding:30px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.foot {
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.disclaimer {
+  font-size:11px;
+  color:#91a0b5;
+  margin-top:18px;
+}
+
+@media(max-width:800px) {
+  .links { gap:9px; }
+  .grid2 { grid-template-columns:1fr; }
+  .cards { grid-template-columns:repeat(2,1fr); }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:560px) {
+  .nav {
+    align-items:flex-start;
+    padding:13px 0;
+    flex-direction:column;
+  }
+
+  .links { font-size:11px; }
+
+  .hero { padding:58px 0 75px; }
+
+  .quick { grid-template-columns:repeat(3,1fr); }
+
+  .cards,.eventgrid { grid-template-columns:1fr; }
+
+  .feature,.cta,.project { display:block; }
+
+  .project img {
+    width:100%;
+    height:180px;
+    margin-bottom:14px;
+  }
+
+  .section { padding:50px 0; }
 }
 </style>
 </head>
@@ -99,10 +423,12 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <div class="wrap nav">
 <a class="brand" href="#home">
 <span class="aws">aws<span>⌁</span></span>
-<span>Student Builder Group
+<span>
+Student Builder Group
 <small>GRIET · Gokaraju Rangaraju Institute</small>
 </span>
 </a>
+
 <nav class="links">
 <a href="#home">Home</a>
 <a href="#about">About</a>
@@ -122,10 +448,20 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <section class="hero">
 <div class="wrap">
 <div class="eyebrow">GRIET · Student Technology Community</div>
+
 <h1><span>AWS</span> Student<br>Builder Group</h1>
-<div class="college">Gokaraju Rangaraju Institute of Engineering & Technology</div>
+
+<div class="college">
+Gokaraju Rangaraju Institute of Engineering & Technology
+</div>
+
 <p class="tagline">LEARN · BUILD · INNOVATE · GROW</p>
-<p>A student community for curious minds who want to explore cloud technology, develop practical skills, build projects and learn together.</p>
+
+<p>
+A student community for curious minds who want to explore cloud technology,
+develop practical skills, build projects and learn together.
+</p>
+
 <a class="btn" href="#join">Join Our Community →</a>
 <a class="btn ghost" href="#about">Explore the Club ↓</a>
 </div>
@@ -141,6 +477,7 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <p class="muted">Explore website hosting and deployment through a guided cloud activity.</p>
 <a class="btn" href="#join">Register Interest →</a>
 </div>
+
 <div>
 <b>Learn by Doing</b><br>
 <small>Beginner-friendly · Hands-on session</small>
@@ -157,20 +494,33 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 
 <section class="section" id="about">
 <div class="grid2">
+
 <div>
 <div class="kicker">About our community</div>
 <h2>Who We Are</h2>
-<p class="muted">The AWS Student Builder Group concept is intended to bring interested GRIET students together to understand cloud computing, experiment with AWS services, share knowledge and create practical solutions.</p>
+
+<p class="muted">
+The AWS Student Builder Group concept is intended to bring interested
+GRIET students together to understand cloud computing, experiment with
+AWS services, share knowledge and create practical solutions.
+</p>
+
 <h3>Our goals</h3>
+
 <ul class="muted">
 <li>Make cloud concepts approachable for beginners.</li>
 <li>Encourage hands-on workshops and peer learning.</li>
 <li>Support student projects and technical showcases.</li>
 <li>Create opportunities for teamwork and leadership.</li>
 </ul>
+
 <a class="btn ghost" href="#activities">Discover What We Do →</a>
 </div>
-<img class="campus" src="college-campus.png" alt="GRIET college campus">
+
+<img class="campus"
+src="college-campus1.png"
+alt="GRIET college campus">
+
 </div>
 </section>
 
@@ -178,6 +528,7 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <div class="kicker">Explore · Experiment · Excel</div>
 <h2>What We Do</h2>
 <p class="muted">A structured journey from cloud fundamentals to practical implementation.</p>
+
 <div class="cards">
 
 <article class="card">
@@ -223,6 +574,7 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <div class="kicker">Stay involved</div>
 <h2>Events & Workshops</h2>
 <p class="muted">Proposed activity formats; confirmed schedules will be published by club coordinators.</p>
+
 <div class="eventgrid">
 
 <article class="event">
@@ -251,11 +603,19 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <section class="section" id="projects">
 <div class="kicker">Made by students</div>
 <h2>Project Showcase</h2>
+
 <div class="project">
-<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85" alt="Digital globe representing cloud technology">
+<img
+src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=85"
+alt="Digital globe representing cloud technology">
+
 <div>
 <h3>OrbitMind · Example Project Concept</h3>
-<p class="muted">An AI-powered space information assistant concept using a modern web interface and cloud AI services. Replace with a verified student project, author names and repository link.</p>
+<p class="muted">
+An AI-powered space information assistant concept using a modern
+web interface and cloud AI services. Replace with a verified
+student project, author names and repository link.
+</p>
 </div>
 </div>
 </section>
@@ -263,6 +623,7 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <section class="section" id="learn">
 <div class="kicker">Build your foundation</div>
 <h2>AWS Learning Paths</h2>
+
 <div class="cards">
 
 <article class="card">
@@ -289,6 +650,7 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <section class="section" id="achievements">
 <div class="kicker">Celebrate progress</div>
 <h2>Achievements & Milestones</h2>
+
 <div class="cards">
 
 <article class="card">
@@ -310,33 +672,65 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 </article>
 
 </div>
-<p class="muted">No unverified awards, rankings or member statistics are claimed in this demo.</p>
+
+<p class="muted">
+No unverified awards, rankings or member statistics are claimed in this demo.
+</p>
 </section>
 
 <section class="section" id="team">
 <div class="kicker">People behind the community</div>
 <h2>Meet the Team</h2>
-<div class="note">Add approved names, roles, photographs and official contact links for the faculty coordinator, club president, vice president, technical lead, events lead, media lead and student volunteers. No names or roles have been invented here.</div>
+
+<div class="note">
+Add approved names, roles, photographs and official contact links
+for the faculty coordinator, club president, vice president,
+technical lead, events lead, media lead and student volunteers.
+No names or roles have been invented here.
+</div>
 </section>
 
 <section class="section" id="gallery">
 <div class="kicker">Moments that matter</div>
 <h2>Gallery</h2>
+
 <div class="gallery">
-<img src="college-campus.png" alt="GRIET college campus">
-<img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80" alt="Students at a learning event">
-<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Students collaborating">
-<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80" alt="Team collaboration">
+
+<img src="college-campus1.png" alt="GRIET college campus">
+
+<img
+src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80"
+alt="Students at a learning event">
+
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+alt="Students collaborating">
+
+<img
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80"
+alt="Team collaboration">
+
 </div>
-<p class="muted">The campus image is the GRIET photo supplied for this website. Other photos are illustrative stock images; replace with approved club photos.</p>
+
+<p class="muted">
+The campus entrance image is from the GRIET website.
+Other photos are illustrative stock images; replace with approved club photos.
+</p>
 </section>
 
 <section class="section" id="join">
+
 <div class="grid2">
+
 <div>
 <div class="kicker">Be part of the community</div>
 <h2>Start Your Cloud Journey</h2>
-<p class="muted">Interested in cloud computing? Beginners, builders, designers and volunteers can express interest.</p>
+
+<p class="muted">
+Interested in cloud computing? Beginners, builders,
+designers and volunteers can express interest.
+</p>
+
 <ul class="muted">
 <li>Learn at your own pace.</li>
 <li>Join workshops and project teams.</li>
@@ -345,7 +739,9 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 </ul>
 </div>
 
-<form class="form" onsubmit="event.preventDefault();document.getElementById('msg').textContent='Thanks! This is a preview form only; no information was sent or stored.';this.reset()">
+<form class="form"
+onsubmit="event.preventDefault();document.getElementById('msg').textContent='Thanks! This is a preview form only; no information was sent or stored.';this.reset()">
+
 <label>Full name</label>
 <input required placeholder="Your full name">
 
@@ -386,7 +782,11 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 <textarea placeholder="Tell us about your interests"></textarea>
 
 <button class="btn" type="submit">Submit Interest →</button>
-<p class="muted" id="msg">Demo form only. It is not connected to a database.</p>
+
+<p class="muted" id="msg">
+Demo form only. It is not connected to a database.
+</p>
+
 </form>
 </div>
 </section>
@@ -397,17 +797,26 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 
 <details>
 <summary>Who can participate?</summary>
-<p class="muted">Students interested in cloud computing and technology can express interest. Confirm membership eligibility with club coordinators.</p>
+<p class="muted">
+Students interested in cloud computing and technology can express interest.
+Confirm membership eligibility with club coordinators.
+</p>
 </details>
 
 <details>
 <summary>Do I need AWS experience?</summary>
-<p class="muted">No prior AWS experience is needed to start learning the fundamentals.</p>
+<p class="muted">
+No prior AWS experience is needed to start learning the fundamentals.
+</p>
 </details>
 
 <details>
 <summary>What activities can I expect?</summary>
-<p class="muted">Possible activities include workshops, talks, guided projects, peer learning and hackathons. Check confirmed announcements for actual schedules.</p>
+<p class="muted">
+Possible activities include workshops, talks, guided projects,
+peer learning and hackathons. Check confirmed announcements
+for actual schedules.
+</p>
 </details>
 </section>
 
@@ -424,20 +833,40 @@ footer{background:#060b15;padding:30px 0;color:var(--muted);font-size:12px}
 
 <footer>
 <div class="wrap">
+
 <div class="foot">
+
 <div class="brand">
 <span class="aws">aws<span style="color:var(--orange)">⌁</span></span>
-<span>Student Builder Group<small>GRIET</small></span>
+<span>
+Student Builder Group
+<small>GRIET</small>
+</span>
 </div>
+
 <div>
-<a href="https://www.griet.ac.in/" target="_blank">GRIET Official Website ↗</a>
+<a href="https://www.griet.ac.in/" target="_blank">
+GRIET Official Website ↗
+</a>
 &nbsp; · &nbsp;
 <a href="#contact">Contact</a>
 </div>
+
 </div>
 
-<p>Gokaraju Rangaraju Institute of Engineering & Technology · Bachupally, Hyderabad, Telangana, India</p>
-<p class="disclaimer">Independent student-club website concept for review. This is not the official institutional website and does not imply institutional or AWS endorsement. Obtain college approval and replace sample content with verified club information before publishing as an official club site.</p>
+<p>
+Gokaraju Rangaraju Institute of Engineering & Technology ·
+Bachupally, Hyderabad, Telangana, India
+</p>
+
+<p class="disclaimer">
+Independent student-club website concept for review.
+This is not the official institutional website and does not imply
+institutional or AWS endorsement. Obtain college approval and replace
+sample content with verified club information before publishing as
+an official club site.
+</p>
+
 </div>
 </footer>
 
