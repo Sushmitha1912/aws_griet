@@ -1497,6 +1497,30 @@ faqItems.forEach(item => {
 });
 
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const elements = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right"
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05
+  });
+
+  elements.forEach((element) => {
+    observer.observe(element);
+  });
+
+});
+</script>
 
 </body>
 </html>
